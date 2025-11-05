@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TastyWave</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  :root {
+    --dark-bg: #2f3e46;
+    --nav-bg: #354f52;
+    --text-light: #f1faee;
+    --accent-color: #e07a5f;
+    --btn-hover: #d66c55;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+  }
+  nav.navbar {
+    background: var(--nav-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.7);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+  .site-title {
+    font-family: var(--font-title);
+    font-size: 2.8rem;
+    color: var(--accent-color);
+    font-weight: 700;
+    user-select:none;
+  }
+  ul.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2.5rem;
+  }
+  ul.nav-links li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding-bottom: 2px;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  ul.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-color);
+    bottom: 0;
+    left: 0;
+    transform-origin: bottom right;
+    transform: scaleX(0);
+    transition: transform 0.3s ease-out;
+  }
+  ul.nav-links li a:hover,
+  ul.nav-links li a:focus {
+    color: var(--accent-color);
+    outline: none;
+  }
+  ul.nav-links li a:hover::after,
+  ul.nav-links li a:focus::after {
+    transform-origin: bottom left;
+    transform: scaleX(1);
+  }
+  /* Responsive menu hidden on mobile */
+  @media(max-width: 768px) {
+    nav.navbar {
+      padding: 1rem 1.5rem;
+    }
+    ul.nav-links {
+      gap: 1.2rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Background fade animation */
+  @keyframes fadeBg {
+    0%, 100% {opacity: 1;}
+    50% {opacity: 0.7;}
+  }
+  #home {
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    animation: fadeBg 20s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: var(--text-light);
+    text-align: center;
+  }
+  #home .hero-content {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 3rem;
+    border-radius: 10px;
+    max-width: 600px;
+    user-select:none;
+  }
+  #home .hero-content button {
+    margin-top: 1.5rem;
+    background-color: var(--accent-color);
+    border: none;
+    padding: 0.9rem 2rem;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  #home .hero-content button:hover {
+    background-color: var(--btn-hover);
+  }
+
+  /* Page sections */
+  section {
+    padding: 6rem 3rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-title);
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: 3.2rem;
+    color: var(--accent-color);
+  }
+  p {
+    line-height: 1.6;
+    color: #dbe2ef;
+  }
+
+  /* Menu section */
+  #menu {
+    animation: fadeBg 30s ease-in-out infinite;
+    background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.6);
+  }
+  #menu ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  #menu li {
+    position: relative;
+    background: rgba(82, 121, 111, 0.85);
+    border-radius: 8px;
+    padding: 1.2rem;
+    box-shadow: 0 0 8px rgba(0,0,0,0.45);
+    color: var(--text-light);
+  }
+  #menu li img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    object-fit: cover;
+    max-height: 150px;
+    transition: transform 0.3s ease;
+  }
+  #menu li img:hover {
+    transform: scale(1.05);
+  }
+  #menu li h3 {
+    margin-top: 0;
+    font-size: 1.3rem;
+  }
+  #menu li p {
+    font-size: 0.95rem;
+  }
+  #menu li .price {
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-top: 0.8rem;
+  }
+
+  /* About section */
+  #about {
+    background: #354f52;
+    border-radius: 10px;
+    margin-top: 3rem;
+    text-align: center;
+    padding: 3rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.8);
+  }
+  #about p {
+    font-size: 1.1rem;
+  }
+
+  /* Reviews */
+  #reviews {
+    margin-top: 3rem;
+    color: var(--text-light);
+  }
+  #reviews .review {
+    background: #52796f;
+    padding: 1.4rem;
+    border-radius: 8px;
+    margin-bottom: 1.3rem;
+    box-shadow: 0 0 8px rgba(0,0,0,0.45);
+  }
+  #reviews .review p {
+    font-style: italic;
+    color: #e0e0e0;
+  }
+  #reviews .review .author {
+    font-weight: 700;
+    margin-top: 0.6rem;
+    color: var(--accent-color);
+  }
+
+  /* Booking */
+  #booking {
+    margin-top: 3rem;
+    background: #354f52;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.6);
+  }
+  #booking form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  #booking label {
+    flex: 1 1 100%;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+  #booking input, #booking select, #booking textarea {
+    flex: 1 1 100%;
+    padding: 0.8rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+  }
+  #booking button[type="submit"] {
+    background-color: var(--accent-color);
+    border: none;
+    padding: 1rem 1.6rem;
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+  }
+  #booking button[type="submit"]:hover {
+    background-color: var(--btn-hover);
+  }
+
+  /* Contact */
+  #contact {
+    margin-top: 3rem;
+    color: var(--text-light);
+    text-align: center;
+    font-size: 1rem;
+  }
+  #contact a {
+    color: var(--accent-color);
+    text-decoration: none;
+  }
+  #contact a:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 1.3rem;
+    font-size: 0.9rem;
+    color: #a2a9af;
+    margin-top: 4rem;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Primary navigation">
+  <div class="site-title" tabindex="0">TastyWave</div>
+  <ul class="nav-links">
+    <li><a href="#home" tabindex="0">Home</a></li>
+    <li><a href="#menu" tabindex="0">Menu</a></li>
+    <li><a href="#about" tabindex="0">About</a></li>
+    <li><a href="#reviews" tabindex="0">Reviews</a></li>
+    <li><a href="#booking" tabindex="0">Book</a></li>
+    <li><a href="#contact" tabindex="0">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home" aria-label="Homepage hero section">
+  <div class="hero-content">
+    <h1>Welcome to TastyWave</h1>
+    <p>Experience the finest flavors and relaxing dining atmosphere. Your taste journey begins here.</p>
+    <button onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})" aria-label="Book a table">Book Your Table</button>
+  </div>
+</section>
+
+<section id="menu" aria-label="Our Menu">
+  <h2>Our Delicious Menu</h2>
+  <ul>
+    <li>
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80" alt="Grilled Salmon" loading="lazy" />
+      <h3>Grilled Salmon</h3>
+      <p>Freshly grilled salmon served with seasonal vegetables and lemon butter sauce.</p>
+      <div class="price">$22.00</div>
+    </li>
+    <li>
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80" alt="Margherita Pizza" loading="lazy" />
+      <h3>Classic Margherita Pizza</h3>
+      <p>Stone-baked pizza with fresh tomato sauce, mozzarella, and basil.</p>
+      <div class="price">$15.00</div>
+    </li>
+    <li>
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Caesar Salad" loading="lazy" />
+      <h3>Caesar Salad</h3>
+      <p>Crisp romaine lettuce with parmesan, croutons, and Caesar dressing.</p>
+      <div class="price">$11.00</div>
+    </li>
+    <li>
+      <img src="https://images.unsplash.com/photo-1509228627152-5d281681c34a?auto=format&fit=crop&w=600&q=80" alt="Beef Steak" loading="lazy" />
+      <h3>Beef Steak</h3>
+      <p>Juicy sirloin steak cooked to perfection with garlic herb butter.</p>
+      <div class="price">$29.00</div>
+    </li>
+  </ul>
+</section>
+
+<section id="about" aria-label="About Us">
+  <h2>About TastyWave</h2>
+  <p>Founded in 2023, TastyWave is dedicated to bringing you unforgettable dining experiences full of flavor, comfort, and excellent service. We believe in fresh ingredients and a welcoming atmosphere.</p>
+</section>
+
+<section id="reviews" aria-label="Customer Reviews">
+  <h2>What Our Customers Say</h2>
+  <article class="review">
+    <p>\"The food was absolutely delicious and the staff was so friendly. I'll definitely come back!\"</p>
+    <div class="author">- Sarah M.</div>
+  </article>
+  <article class="review">
+    <p>\"A lovely ambiance and wonderful dishes. Highly recommended for a special night out.\"</p>
+    <div class="author">- James N.</div>
+  </article>
+</section>
+
+<section id="booking" aria-label="Booking form">
+  <h2>Book a Table</h2>
+  <form onsubmit="event.preventDefault(); alert('Thank you for booking! We will contact you shortly.'); this.reset();" aria-live="polite" aria-describedby="booking-info">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required aria-required="true" />
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required aria-required="true" />
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" />
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" required aria-required="true" />
+    <label for="time">Time</label>
+    <input type="time" id="time" name="time" required aria-required="true" />
+    <label for="guests">Guests</label>
+    <select id="guests" name="guests" required aria-required="true">
+      <option value="" disabled selected>Select number of guests</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5+">5+</option>
+    </select>
+    <button type="submit">Book Now</button>
+  </form>
+</section>
+
+<section id="contact" aria-label="Contact Information">
+  <h2>Contact Us</h2>
+  <p>Phone: <a href="tel:+123456789" aria-label="Call us at 123-456-7890">123-456-7890</a></p>
+  <p>Email: <a href="mailto:info@tastywave.com" aria-label="Send email to info@tastywave.com">info@tastywave.com</a></p>
+  <p>Address: 123 Flavor Street, Food City</p>
+</section>
+
+<footer role="contentinfo">
+  <p>&copy; 2025 TastyWave. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
